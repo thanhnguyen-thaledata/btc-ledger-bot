@@ -6,11 +6,14 @@ keep the drawdown shallow first and to grow the balance second.
 
 ## Ledger replica
 
-The bot mirrors the contest ledger exactly (integer pBTC math): it tracks
-its BTC balance, its position quantities, the latest close of every asset,
-and the orders it has decided that are waiting to fill at the next candle's
-open, including the buy-spend reservation rule. Every sizing decision is
-therefore made against the same total-holdings figure the grader uses.
+The bot mirrors the contest ledger in integer pBTC math: it tracks its BTC
+balance, its position quantities, the latest close of every asset, and the
+orders it has decided that are waiting to fill at the next candle's open,
+including the buy-spend reservation rule. The replica re-converges to the
+real ledger at every step boundary; inside a step it can differ from the
+grader's total-holdings figure by the pending trades' one-step slippage
+(typically well under 1%), which only ever makes its sizing slightly
+conservative.
 
 ## Signals
 

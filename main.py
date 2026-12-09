@@ -130,6 +130,8 @@ class Bot:
     def on_line(self, line):
         msg = json.loads(line)
         asset = msg["asset"]
+        if asset not in ASSETS:
+            return {"action": "hold"}
         t = msg["t"]
         open_price = int(msg["open"])
         close_price = int(msg["close"])
@@ -189,7 +191,12 @@ def main():
         line = line.strip()
         if not line:
             continue
-        answer = bot.on_line(line)
+        try:
+            answer = bot.on_line(line)
+        except Exception:
+            # Any unexpected input degrades to a hold: an unanswered line
+            # would fail the whole run, a wrong decision never does.
+            answer = {"action": "hold"}
         out.write(json.dumps(answer, separators=(",", ":")) + "\n")
         out.flush()
 
